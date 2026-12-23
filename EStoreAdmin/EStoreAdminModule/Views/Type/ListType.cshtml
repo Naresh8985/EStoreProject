@@ -1,0 +1,84 @@
+﻿@model IEnumerable<TypeModel>;
+@using EStoreModel.Models.Types;
+@addTagHelper*,Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<div class="row text-bg-primary text-center mt-3">
+    <div class="h1 text-bg-Primary text-center">
+        List of Types
+    </div>
+</div>
+
+<div class="row mt-3">
+    <div class="col-lg-3 col-md-3 col-sm-3">
+        <a class="btn btn-outline-primary"
+           asp-controller="Type"
+           asp-action="CreateType">
+            New Type
+        </a>
+    </div>
+</div>
+
+
+<div class="row">
+    <table class="table table-primary table-hover">
+        <thead>
+            <tr>
+                <td>Type Id</td>
+                <td>Type Name</td>
+                <td>Edit</td>
+                <td>Delete</td>
+            </tr>
+        </thead>
+
+        <tbody>
+        <tbody>
+            @if (Model.Count() == 0)
+            {
+                <tr>
+                    <td colspan="4">
+                        <div class="h3">
+                            There is no Type Available
+                        </div>
+                    </td>
+                </tr>
+            }
+            else
+            {
+                @foreach (TypeModel bmodel in Model)
+                {
+                    <tr>
+                        <td>@bmodel.Id</td>
+                        <td>@bmodel.Name</td>
+                        <td>
+                            <a class="btn btn-outline-secondary"
+                               asp-controller="Type"
+                               asp-action="EditType"
+                               asp-route-Id="@bmodel.Id">
+                                Edit
+                            </a>
+                        </td>
+                        <td>
+                            <a class="btn btn-outline-danger"
+                               asp-controller="Type"
+                               asp-action="DeleteType"
+                               asp-route-Id="@bmodel.Id">
+                                Delete
+                            </a>
+                        </td>
+
+                    </tr>
+                }
+
+            }
+
+        </tbody>
+    </table>
+
+</div>
+
+  

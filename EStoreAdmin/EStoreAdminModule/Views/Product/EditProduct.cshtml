@@ -1,0 +1,231 @@
+﻿@using EStoreModel.Models.Products
+@using EStoreModel.Models.BrandModels
+@using EStoreModel.Models.Types
+
+@model UpdateProductModel;
+
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    List<BrandModel> brandModels = ViewBag.Brands;
+    List<TypeModel> typeModels = ViewBag.Types;
+}
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+
+
+    <div class="col-lg-8 mx-auto rounded border p-3 mt-3">
+
+        <form method="post" asp-controller="Product" asp-action="UpdateProduct" asp-route-Id="@Model.Id" enctype="multipart/form-data">
+
+            <!-- Edit Product Heading -->
+            <div class="row mt-3">
+                <div class="h1 text-center">
+                    Edit Product- @Model.ProductName
+                </div>
+            </div>
+
+
+            <div class="row mt-3">
+
+                <div class="col-lg-4">
+                    <label asp-for="Id">
+                        Product Id
+                    </label>
+                </div>
+
+                <div class="col-lg-4">
+                    <input type="text"
+                           class="form-control"
+                           asp-for="Id" readonly />
+                </div>
+
+            </div>
+
+
+            <!-- Product Name -->
+            <div class="row mt-3">
+
+                <div class="col-lg-4">
+                    <label asp-for="ProductName">
+                        Product Name
+                    </label>
+                </div>
+
+                <div class="col-lg-4">
+                    <input type="text"
+                           class="form-control"
+                           asp-for="ProductName" />
+                    <span class="text-danger" asp-validation-for="ProductName"></span>
+                </div>
+
+            </div>
+
+
+            <!-- Product Description -->
+            <div class="row mt-3">
+
+                <div class="col-lg-4">
+                    <label asp-for="ProductDescription">
+                        Product Description
+                    </label>
+                </div>
+
+                <div class="col-lg-4">
+                    <textarea class="form-control"
+                              asp-for="ProductDescription"></textarea>
+                    <span class="text-danger" asp-validation-for="ProductDescription"></span>
+                </div>
+
+            </div>
+
+
+            <!-- Brand Name -->
+            <div class="row mt-3">
+
+                <div class="col-lg-4">
+                    <label asp-for="BrandId">
+                        Brand Name
+                    </label>
+                </div>
+
+                <div class="col-lg-4">
+                    <select class="form-control"
+                            asp-for="BrandId">
+
+                        <option value="0">
+                            ---Select Brand---  
+                        </option>
+
+                        @foreach (BrandModel brandModel in brandModels)
+                        {
+                            <option value="@brandModel.Id">
+                                @brandModel.Name
+                            </option>
+                        }
+
+                    </select>
+                    <span class="text-danger" asp-validation-for="BrandId"></span>
+                </div>
+
+            </div>
+
+
+            <!-- Type Name -->
+            <div class="row mt-3">
+
+                <div class="col-lg-4">
+                    <label asp-for="TypeId">
+                        Type Name
+                    </label>
+                </div>
+
+                <div class="col-lg-4">
+                    <select class="form-control"
+                            asp-for="TypeId">
+
+                        <option value="0">
+                            ---Select
+                        </option>
+
+                        @foreach (TypeModel typeModel in typeModels)
+                        {
+                            <option value="@typeModel.Id">
+                                @typeModel.Name
+                            </option>
+                        }
+
+                    </select>
+                    <span class="text-danger" asp-validation-for="TypeId"></span>
+                </div>
+
+            </div>
+
+            <div class="row mt-3">
+
+                <div class="col-lg-4">
+                    <label asp-for="UploadImage">
+                        Existing Image
+                    </label>
+                </div>
+
+                <div class="col-lg-4">
+                    <img src="@Model.ImageFilePath" alt="@Model.ProductName"
+                         width="100" height="100"
+                          <span class="text-danger" asp-validation-for="UploadImage"></span>
+                </div>
+
+            </div>
+
+
+            <!-- Product Image -->
+            <div class="row mt-3">
+
+                <div class="col-lg-4">
+                    <label asp-for="UploadImage">
+                        Product Image
+                    </label>
+                </div>
+
+                <div class="col-lg-4">
+                    <input type="file"
+                           asp-for="UploadImage" />
+                    <span class="text-danger" asp-validation-for="UploadImage"></span>
+                </div>
+
+            </div>
+
+
+            <!-- Product Cost -->
+            <div class="row mt-3">
+
+                <div class="col-lg-4">
+                    <label asp-for="ProductCost">
+                        Product Cost
+                    </label>
+                </div>
+
+                <div class="col-lg-4">
+                    <input type="number"
+                           class="form-control"
+                           asp-for="ProductCost" />
+                    <span class="text-danger" asp-validation-for="ProductCost"></span>
+                </div>
+
+            </div>
+
+
+            <!-- Cancel and Submit Buttons -->
+            <div class="row mt-3">
+
+                <div class="col-lg-4">
+
+                    <button type="button"
+                            class="btn btn-outline-secondary"
+                            onclick="window.location.href='@Url.Action("Index", "Product")'">
+                        Cancel
+                    </button>
+
+                </div>
+
+                <div class="col-lg-4">
+
+                    <button type="submit"
+                            class="btn btn-outline-secondary">
+                        Submit
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+

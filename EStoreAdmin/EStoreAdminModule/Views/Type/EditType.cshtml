@@ -1,0 +1,64 @@
+﻿@using EStoreModel.Models.Types;
+@model UpdateTypeModel;
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="col-lg-8 mx-auto rounder border p-3 mt-3">
+    <form method="post" enctype="multipart/form-data">
+        <div class="row mt-3">
+            <div class="row mt-3">
+                <div class="h1 text-center">
+                    Edit Type -@Model.Name
+                </div>
+            </div>
+
+
+            <div class="row mt-3">
+                <div class="col-lg-4">
+                    <label asp-for="Id">TypeId</label>
+                </div>
+                <div class="col-lg-4">
+                    <input type="text" class="form-control"
+                           asp-for="Id" readonly />
+                </div>
+            </div>
+
+
+            <div class="row mt-3">
+                <div class="col-lg-4">
+                    <label asp-for="Name">TypeName</label>
+                </div>
+                <div class="col-lg-4">
+                    <input type="text" class="form-control"
+                           asp-for="Name" />
+                </div>
+            </div>
+
+        </div>
+        <div class="row mt-3">
+            <div class="col-lg-4">
+                <a class="btn btn-outline-secondary"
+                   asp-controller="Type"
+                   asp-action="ListType">
+
+                    Cancel
+                </a>
+            </div>
+            <div class="col-lg-4">
+                <button class="btn btn-outline-secondary"
+                        asp-controller="Type"
+                        asp-action="UpdateType"
+                        asp-route-Id="@Model.Id">
+                    Submit
+                </button>
+            </div>
+        </div>
+    </form>
+
+</div>
+
+
+

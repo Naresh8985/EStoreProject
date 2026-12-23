@@ -1,0 +1,58 @@
+﻿@using EStoreModel.Models.BrandModels;
+@model UpdateBrandModel;
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+        <div class="col-lg-8 mx-auto rounder borderp-3 mt-3">
+            <form method="post" enctype="multipart/form-data">
+                <div class="row mt-3">
+                    <div class="row mt-3">
+                        <div class="h1 text-center">
+                            Edit Brand - @Model.Name
+                        </div>
+                    </div>
+
+                    <div class="row mt-3">
+                        <div class="col-lg-4">
+                            <label asp-for="Id">Brand ID</label>
+                        </div>
+                        <div class="col-lg-4">
+                            <input type="text" class="form-control"
+                                   asp-for="Id" readonly />
+                        </div>
+                    </div>
+
+
+                    <div class="row mt-3">
+                        <div class="col-lg-4">
+                            <label asp-for="Name">Brand Name</label>
+                        </div>
+                        <div class="col-lg-4">
+                            <input type="text" class="form-control"
+                                   asp-for="Name" />
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-3">
+                    <div class="col-lg-4">
+                        <a href="@Url.Action("Index","Brand")" class="btn btn-outline-secondary">
+
+                            Cancel
+                        </a>
+                    </div>
+                    <div class="col-lg-4">
+                        <button class="btn btn-outline-secondary"
+                                asp-controller="Brand"
+                                asp-action="UpdateBrand"
+                                asp-route-Id="@Model.Id">
+                            Submit
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
